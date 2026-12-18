@@ -1,0 +1,9 @@
+[
+  { "id": "ORD-1001", "customer": "Acme Corp", "amount": 1280.5, "status": "delivered", "createdAt": "2026-12-01T09:12:00Z" },
+  { "id": "ORD-1002", "customer": "Globex", "amount": 459.0, "status": "shipped", "createdAt": "2026-12-03T11:40:00Z" },
+  { "id": "ORD-1003", "customer": "Initech", "amount": 89.99, "status": "pending", "createdAt": "2026-12-05T15:05:00Z" },
+  { "id": "ORD-1004", "customer": "Umbrella", "amount": 2310.0, "status": "delivered", "createdAt": "2026-12-06T08:30:00Z" },
+  { "id": "ORD-1005", "customer": "Stark Industries", "amount": 9800.0, "status": "pending", "createdAt": "2026-12-09T13:22:00Z" },
+  { "id": "ORD-1006", "customer": "Wayne Enterprises", "amount": 640.25, "status": "cancelled", "createdAt": "2026-12-11T17:48:00Z" },
+  { "id": "ORD-1007", "customer": "Hooli", "amount": 1520.0, "status": "shipped", "createdAt": "2026-12-14T10:10:00Z" }
+]

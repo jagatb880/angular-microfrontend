@@ -1,0 +1,78 @@
+<header class="hero">
+  <div>
+    <h1>Hello, {{ session.user()?.name }} 👋</h1>
+    <p>This shell hosts two independently deployed micro frontends and mediates every interaction between them.</p>
+  </div>
+</header>
+
+<section class="grid" aria-label="Applications">
+  <article class="card app">
+    <h2>Orders</h2>
+    <p>Remote <code>mfe-orders</code> on port 4201. Create orders, change status.</p>
+    @if (session.hasRole('admin') || session.hasRole('support')) {
+      <a class="btn" routerLink="/orders">Open Orders</a>
+    } @else {
+      <span class="lock">Requires admin or support role</span>
+    }
+  </article>
+  <article class="card app">
+    <h2>Analytics</h2>
+    <p>Remote <code>mfe-analytics</code> on port 4202. Revenue trends, live order feed.</p>
+    @if (session.hasRole('admin') || session.hasRole('analyst')) {
+      <a class="btn" routerLink="/analytics">Open Analytics</a>
+    } @else {
+      <span class="lock">Requires admin or analyst role</span>
+    }
+  </article>
+</section>
+
+<section class="two">
+  <article class="card">
+    <div class="row">
+      <h2>Remote health</h2>
+      <button type="button" class="link" (click)="registry.refresh()">Refresh</button>
+    </div>
+    @if (registry.remotes.isLoading()) {
+      <p class="muted" aria-busy="true">Probing remotes…</p>
+    }
+    <ul class="health">
+      @for (r of registry.remotes.value() ?? []; track r.name) {
+        <li>
+          <span class="dot" [class.on]="r.health === 'online'" [class.off]="r.health === 'offline'"></span>
+          <strong>{{ r.name }}</strong>
+          <small>{{ r.health }}</small>
+        </li>
+      }
+    </ul>
+    <p class="muted">Stop a remote's dev server and refresh: the shell keeps working and shows a retryable fallback.</p>
+  </article>
+
+  <article class="card">
+    <h2>Event traffic</h2>
+    @if (bySource().length === 0) {
+      <p class="muted">No events yet.</p>
+    }
+    <ul class="health">
+      @for (s of bySource(); track s[0]) {
+        <li><strong>{{ s[0] }}</strong><small>{{ s[1] }} events</small></li>
+      }
+    </ul>
+  </article>
+</section>
+
+<section class="card">
+  <h2>Communication inspector</h2>
+  <p class="muted">Every cross-app message flows through the typed event bus. Open Orders, change a status, and watch it arrive.</p>
+  <div class="log" role="log" aria-live="polite">
+    @for (e of events(); track e.id) {
+      <div class="entry">
+        <time>{{ e.timestamp | date: 'HH:mm:ss' }}</time>
+        <span class="src">{{ e.source }}</span>
+        <code>{{ e.type }}</code>
+        <span class="payload">{{ payload(e.payload) }}</span>
+      </div>
+    } @empty {
+      <p class="muted">Waiting for events…</p>
+    }
+  </div>
+</section>

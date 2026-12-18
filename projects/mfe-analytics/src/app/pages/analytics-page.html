@@ -1,0 +1,60 @@
+<header class="head">
+  <div>
+    <h1>Analytics</h1>
+    <p class="sub">Remote app · <code>mfe-analytics</code> · port 4202</p>
+  </div>
+  <div class="actions">
+    <div class="seg" role="group" aria-label="Date range">
+      @for (r of ranges; track r) {
+        <button type="button" [attr.aria-pressed]="store.range() === r" [class.on]="store.range() === r" (click)="choose(r)">{{ r }}</button>
+      }
+    </div>
+    <button type="button" class="btn" (click)="store.exportCsv()" [disabled]="store.series.isLoading()">Export CSV</button>
+  </div>
+</header>
+
+<section class="kpis" aria-label="Key metrics">
+  <div class="kpi"><span>Revenue</span><strong>{{ store.totals().revenue | currency: 'USD' : 'symbol' : '1.0-0' }}</strong></div>
+  <div class="kpi"><span>Orders</span><strong>{{ store.totals().orders | number }}</strong></div>
+  <div class="kpi"><span>Avg. order value</span><strong>{{ store.totals().average | currency: 'USD' : 'symbol' : '1.0-0' }}</strong></div>
+  <div class="kpi live">
+    <span>Live from Orders app</span>
+    <strong>+{{ store.liveOrderCount() }}</strong>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Revenue &amp; order volume ({{ store.range() }})</h2>
+  @if (store.series.isLoading()) {
+    <div class="skeleton" aria-busy="true" aria-label="Loading chart"></div>
+  } @else if (store.series.error()) {
+    <div class="state" role="alert">
+      <p>Could not load analytics.</p>
+      <button type="button" class="btn" (click)="store.series.reload()">Retry</button>
+    </div>
+  } @else {
+    <svg [attr.viewBox]="'0 0 ' + width + ' ' + height" role="img" [attr.aria-label]="'Revenue trend over ' + store.range()" preserveAspectRatio="none">
+      @for (b of chart().bars; track $index) {
+        <rect class="bar" [attr.x]="b.x" [attr.y]="b.y" [attr.width]="b.w" [attr.height]="b.h" rx="2" />
+      }
+      <path class="area" [attr.d]="chart().area" />
+      <path class="line" [attr.d]="chart().line" />
+    </svg>
+    <p class="legend"><i class="dot line-dot"></i> Revenue <i class="dot bar-dot"></i> Orders</p>
+  }
+</section>
+
+<section class="card">
+  <div class="row">
+    <h2>Live order events</h2>
+    <button type="button" class="btn ghost" (click)="openOrders()">Go to orders →</button>
+  </div>
+  @if (liveFeed().length === 0) {
+    <p class="sub">Nothing yet. Create or update an order in the Orders app and watch it appear here instantly.</p>
+  }
+  <ul class="feed" aria-live="polite">
+    @for (e of liveFeed(); track e.id) {
+      <li><code>{{ e.type }}</code><span>from {{ e.source }}</span></li>
+    }
+  </ul>
+</section>

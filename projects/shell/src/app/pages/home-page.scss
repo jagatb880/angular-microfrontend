@@ -1,0 +1,33 @@
+:host { display: block; animation: rise 0.3s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+.hero { background: linear-gradient(135deg, var(--primary), #7c3aed); color: #fff; border-radius: 20px; padding: 1.75rem 2rem; margin-bottom: 1.25rem; box-shadow: var(--shadow); }
+.hero h1 { margin: 0 0 0.4rem; }
+.hero p { margin: 0; opacity: 0.92; max-width: 60ch; }
+
+.grid, .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); margin-bottom: 1rem; }
+.grid .card, .two .card { margin-bottom: 0; }
+h2 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+p { margin: 0 0 1rem; }
+.muted { color: var(--text-muted); font-size: 0.88rem; }
+code { background: var(--surface-2); padding: 0.1rem 0.4rem; border-radius: 6px; font-size: 0.82rem; }
+
+.btn { display: inline-block; text-decoration: none; font-weight: 600; background: var(--primary); color: var(--primary-contrast); padding: 0.6rem 1.1rem; border-radius: 10px; }
+.lock { color: var(--text-muted); font-size: 0.88rem; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.link { background: none; border: 0; color: var(--primary); font: inherit; cursor: pointer; font-weight: 600; }
+
+.health { list-style: none; margin: 0 0 0.75rem; padding: 0; display: grid; gap: 0.5rem; }
+.health li { display: flex; align-items: center; gap: 0.6rem; }
+.health small { margin-left: auto; color: var(--text-muted); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--text-muted); }
+.dot.on { background: var(--success); box-shadow: 0 0 0 4px var(--success-soft); }
+.dot.off { background: var(--danger); box-shadow: 0 0 0 4px var(--danger-soft); }
+
+.log { display: grid; gap: 0.35rem; max-height: 320px; overflow: auto; font-size: 0.85rem; }
+.entry { display: grid; grid-template-columns: 70px 110px 190px 1fr; gap: 0.6rem; align-items: center; padding: 0.4rem 0.5rem; border-radius: 8px; background: var(--surface-2); }
+.entry time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.src { color: var(--primary); font-weight: 600; }
+.payload { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 800px) { .entry { grid-template-columns: 1fr; } }

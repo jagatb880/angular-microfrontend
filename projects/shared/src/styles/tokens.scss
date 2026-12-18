@@ -1,0 +1,75 @@
+// Design tokens shared by all three apps. Components consume only var(--*) values,
+// so a remote inherits the shell's look (and dark mode) with zero coupling.
+:root {
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef1f8;
+  --border: #dde2ee;
+  --text: #151a2d;
+  --text-muted: #566079;
+  --primary: #4f46e5;
+  --primary-contrast: #ffffff;
+  --primary-soft: #e9e8fd;
+  --success: #0e7a4f;
+  --success-soft: #dcf5e9;
+  --warning: #8a5a00;
+  --warning-soft: #fdf0d2;
+  --danger: #b4233a;
+  --danger-soft: #fde3e7;
+  --info: #0b66a3;
+  --info-soft: #dcefff;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(20 26 60 / 6%), 0 8px 24px rgb(20 26 60 / 7%);
+  --focus: 0 0 0 3px rgb(79 70 229 / 45%);
+}
+
+[data-theme='dark'] {
+  --bg: #0d1020;
+  --surface: #161a2e;
+  --surface-2: #1e2340;
+  --border: #2b3158;
+  --text: #eef0fb;
+  --text-muted: #a4acc9;
+  --primary: #8b85ff;
+  --primary-contrast: #0d1020;
+  --primary-soft: #2a2760;
+  --success: #4fd69c;
+  --success-soft: #12372b;
+  --warning: #f5c35b;
+  --warning-soft: #3d2f10;
+  --danger: #ff8597;
+  --danger-soft: #451a24;
+  --info: #6cc0ff;
+  --info-soft: #11324b;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 35%);
+  --focus: 0 0 0 3px rgb(139 133 255 / 55%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

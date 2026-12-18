@@ -1,0 +1,50 @@
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="layout" [class.authed]="session.isAuthenticated()">
+  @if (session.isAuthenticated()) {
+    <aside class="side" [class.open]="menuOpen()">
+      <div class="brand"><span class="logo" aria-hidden="true">◆</span> MFE Platform</div>
+      <nav aria-label="Primary">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+        @if (session.hasRole('admin') || session.hasRole('support')) {
+          <a routerLink="/orders" routerLinkActive="active">
+            Orders
+            @if (unreadOrders() > 0) {
+              <span class="badge" [attr.aria-label]="unreadOrders() + ' new orders'">{{ unreadOrders() }}</span>
+            }
+          </a>
+        }
+        @if (session.hasRole('admin') || session.hasRole('analyst')) {
+          <a routerLink="/analytics" routerLinkActive="active">Analytics</a>
+        }
+      </nav>
+    </aside>
+  }
+
+  <div class="content">
+    @if (session.isAuthenticated()) {
+      <header class="top">
+        <button type="button" class="icon menu" aria-label="Toggle navigation" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())">☰</button>
+        <span class="spacer"></span>
+        <button type="button" class="icon" (click)="theme.toggle()" [attr.aria-label]="'Switch to ' + (theme.theme() === 'dark' ? 'light' : 'dark') + ' theme'">
+          {{ theme.theme() === 'dark' ? '☀' : '☾' }}
+        </button>
+        <div class="user">
+          <strong>{{ session.user()?.name }}</strong>
+          <small>{{ roleLabel(session.roles()) }}</small>
+        </div>
+        <button type="button" class="out" (click)="signOut()">Sign out</button>
+      </header>
+    }
+    <main id="main" tabindex="-1"><router-outlet /></main>
+  </div>
+</div>
+
+<div class="toasts" aria-live="polite" role="status">
+  @for (t of toasts.toasts(); track t.id) {
+    <div class="toast" [class]="'toast ' + t.level">
+      {{ t.message }}
+      <button type="button" aria-label="Dismiss" (click)="toasts.dismiss(t.id)">×</button>
+    </div>
+  }
+</div>

@@ -1,0 +1,111 @@
+<header class="head">
+  <div>
+    <h1>Orders</h1>
+    <p class="sub">Remote app · <code>mfe-orders</code> · port 4201</p>
+  </div>
+  <button type="button" class="btn ghost" (click)="openAnalytics()">View analytics →</button>
+</header>
+
+<section class="kpis" aria-label="Order summary">
+  <div class="kpi"><span>Total orders</span><strong>{{ store.orders().length }}</strong></div>
+  <div class="kpi"><span>Pending</span><strong>{{ store.pendingCount() }}</strong></div>
+  <div class="kpi">
+    <span>Order value</span><strong>{{ store.totalValue() | currency: 'USD' : 'symbol' : '1.0-0' }}</strong>
+  </div>
+</section>
+
+<section class="card">
+  <h2>New order</h2>
+  @if (!canEdit()) {
+    <p class="note" role="status">Your role is read-only. Sign in as Admin or Support to create orders.</p>
+  }
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form" novalidate>
+    <label>
+      Customer
+      <input type="text" formControlName="customer" autocomplete="off" [attr.aria-invalid]="form.controls.customer.invalid && form.controls.customer.touched" />
+      @if (form.controls.customer.touched && form.controls.customer.invalid) {
+        <small class="err" role="alert">Enter at least 2 characters.</small>
+      }
+    </label>
+    <label>
+      Amount (USD)
+      <input type="number" formControlName="amount" min="1" [attr.aria-invalid]="form.controls.amount.invalid && form.controls.amount.touched" />
+      @if (form.controls.amount.touched && form.controls.amount.invalid) {
+        <small class="err" role="alert">Amount must be at least 1.</small>
+      }
+    </label>
+    <button type="submit" class="btn" [disabled]="!canEdit()">Create order</button>
+  </form>
+</section>
+
+<section class="card">
+  <div class="toolbar">
+    <h2>All orders</h2>
+    <div class="filters">
+      <input type="search" placeholder="Search id or customer" aria-label="Search orders" [value]="query()" (input)="query.set($any($event.target).value)" />
+      <select aria-label="Filter by status" [value]="filter()" (change)="filter.set($any($event.target).value)">
+        <option value="all">All statuses</option>
+        @for (s of statuses; track s) {
+          <option [value]="s">{{ s }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (store.loading()) {
+    <div class="skeleton" aria-busy="true" aria-label="Loading orders"></div>
+  } @else if (store.error()) {
+    <div class="state" role="alert">
+      <p>Could not load orders.</p>
+      <button type="button" class="btn" (click)="store.reload()">Retry</button>
+    </div>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <caption class="sr">Orders</caption>
+        <thead>
+          <tr><th>ID</th><th>Customer</th><th>Date</th><th class="num">Amount</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          @for (o of visible(); track o.id) {
+            <tr>
+              <td><code>{{ o.id }}</code></td>
+              <td>{{ o.customer }}</td>
+              <td>{{ o.createdAt | date: 'mediumDate' }}</td>
+              <td class="num">{{ o.amount | currency: 'USD' }}</td>
+              <td>
+                @if (canEdit()) {
+                  <select [attr.aria-label]="'Status of ' + o.id" [class]="'pill ' + o.status" [value]="o.status" (change)="changeStatus(o, $event)">
+                    @for (s of statuses; track s) {
+                      <option [value]="s" [selected]="s === o.status">{{ s }}</option>
+                    }
+                  </select>
+                } @else {
+                  <span [class]="'pill ' + o.status">{{ o.status }}</span>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="empty">No orders match your filters.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
+
+@defer (on idle) {
+  <section class="card">
+    <h2>Recent activity published on the bus</h2>
+    @if (activity().length === 0) {
+      <p class="sub">Create an order or change a status to emit events.</p>
+    }
+    <ul class="activity">
+      @for (e of activity(); track e.id) {
+        <li><code>{{ e.type }}</code> <span>from {{ e.source }}</span></li>
+      }
+    </ul>
+  </section>
+} @placeholder {
+  <div class="skeleton short"></div>
+}

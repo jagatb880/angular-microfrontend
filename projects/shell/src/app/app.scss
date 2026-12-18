@@ -1,0 +1,39 @@
+.skip { position: absolute; left: -999px; top: 0; background: var(--primary); color: var(--primary-contrast); padding: 0.5rem 1rem; z-index: 100; }
+.skip:focus { left: 0.5rem; top: 0.5rem; }
+
+.layout { min-height: 100vh; display: grid; grid-template-columns: 1fr; }
+.layout.authed { grid-template-columns: 240px 1fr; }
+
+.side { background: var(--surface); border-right: 1px solid var(--border); padding: 1.25rem 1rem; position: sticky; top: 0; height: 100vh; }
+.brand { font-weight: 800; font-size: 1.1rem; padding: 0.25rem 0.5rem 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
+.logo { color: var(--primary); }
+nav { display: grid; gap: 0.25rem; }
+nav a { display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: var(--text-muted); font-weight: 600; padding: 0.7rem 0.85rem; border-radius: 10px; min-height: 44px; }
+nav a:hover { background: var(--surface-2); color: var(--text); }
+nav a.active { background: var(--primary-soft); color: var(--primary); }
+.badge { background: var(--danger); color: #fff; border-radius: 999px; font-size: 0.72rem; padding: 0.1rem 0.5rem; }
+
+.content { min-width: 0; }
+.top { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+.spacer { flex: 1; }
+.icon, .out { font: inherit; cursor: pointer; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; min-height: 40px; min-width: 40px; padding: 0 0.8rem; }
+.menu { display: none; }
+.user { display: grid; text-align: right; line-height: 1.2; }
+.user small { color: var(--text-muted); text-transform: capitalize; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 1.5rem; outline: none; }
+
+.toasts { position: fixed; right: 1rem; bottom: 1rem; display: grid; gap: 0.5rem; z-index: 50; }
+.toast { display: flex; gap: 0.75rem; align-items: center; justify-content: space-between; min-width: 240px; padding: 0.75rem 1rem; border-radius: 12px; box-shadow: var(--shadow); background: var(--info-soft); color: var(--info); animation: slide 0.25s ease; }
+.toast.success { background: var(--success-soft); color: var(--success); }
+.toast.warning { background: var(--warning-soft); color: var(--warning); }
+.toast.error { background: var(--danger-soft); color: var(--danger); }
+.toast button { background: none; border: 0; color: inherit; font-size: 1.2rem; cursor: pointer; }
+@keyframes slide { from { opacity: 0; transform: translateX(20px); } }
+
+@media (max-width: 860px) {
+  .layout.authed { grid-template-columns: 1fr; }
+  .side { position: fixed; z-index: 40; width: 240px; transform: translateX(-100%); transition: transform 0.2s; }
+  .side.open { transform: none; }
+  .menu { display: inline-block; }
+}
